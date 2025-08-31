@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NutritionApp.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="0, 10">
+            <Label Style="{StaticResource SubHeadline}">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Simple" FontAttributes="Bold" />
+                        <Span Text="Bite" TextColor="{StaticResource Secondary}" FontAttributes="Bold" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+                
+            <Image
+                Margin="0,10,0,10"
+                Source="screen1.png"
+                HeightRequest="405"
+                Aspect="AspectFit"
+                SemanticProperties.Description="NutritionApp Simple Bite" />
+
+            <Label 
+                Margin="20"
+                Text="Get customized weight loss and health diets."
+                Style="{StaticResource IntroductionSwiper}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NutritionApp.Views.OnBoardingPage"
+             x:Name="This">
+    <Grid
+        Margin="30,20"
+        RowSpacing="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="80" />
+        </Grid.RowDefinitions>
+        <CarouselView
+            x:Name="OnBoardingCarouselView"
+            FlowDirection="LeftToRight"
+            Loop="False"
+            ItemsSource="{Binding OnBoardingItems}">
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Frame HasShadow="False"
+                           BorderColor="Transparent"
+                           BackgroundColor="{DynamicResource CardBackGroundColor}"
+                           CornerRadius="30"
+                           Margin="20,0"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Fill">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Label Style="{StaticResource SubHeadline}"
+                                   Grid.Row="0">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Title}" FontAttributes="Bold" />
+                                        <Span Text="{Binding SubTitle}" TextColor="{StaticResource Secondary}"
+                                              FontAttributes="Bold" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Image
+                                Grid.Row="0" Grid.RowSpan="2"
+                                Margin="0,10,0,10"
+                                Source="{Binding BackgroundSource}"
+                                HeightRequest="450"
+                                Aspect="AspectFit"
+                                VerticalOptions="Start"
+                                HorizontalOptions="Start"
+                                SemanticProperties.Description="NutritionApp Simple Bite" />
+
+                            <Label Grid.Row="2"
+                                   Margin="20"
+                                   Text="{Binding Text}"
+                                   Style="{StaticResource IntroductionSwiper}"
+                                   SemanticProperties.HeadingLevel="Level1" />
+                        </Grid>
+
+                    </Frame>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+        <IndicatorView Grid.Row="1"
+                       x:Name="IndicatorView"
+                       IndicatorColor="LightGreen"
+                       SelectedIndicatorColor="Green"
+                       Width="67"
+                       Height="4"
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,10"/>
+        <Grid Grid.Row="2" HorizontalOptions="Fill">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button
+                CornerRadius="25"
+                HeightRequest="50"
+                MinimumWidthRequest="120"
+                Grid.Column="0"
+                Text="Skip"
+                HorizontalOptions="Start">
+            </Button>
+            <Button Grid.Column="1"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    WidthRequest="120"
+                    Text="Next"
+                    HorizontalOptions="End" Clicked="NextButton_OnClicked">
+            </Button>
+        </Grid>
+    </Grid>
+</ContentPage>
