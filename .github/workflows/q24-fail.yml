@@ -1,0 +1,7 @@
+name: Q24
+on: push
+jobs:
+  fail:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 90; exit 1
